@@ -14,10 +14,12 @@ import Preview from './Preview';
 
 jest.mock('util/file', () => ({
     __esModule: true,
+    isOpenEditorInNewTabEnabled: jest.fn(() => false),
     default: {
         getIconByExt: jest.fn(() => 'icon.svg'),
         isExtensionSupported: jest.fn(() => true),
         isFileAuthor: jest.fn(() => true),
+        isOpenEditorOnClickEnabled: jest.fn(() => false),
     },
 }));
 
@@ -79,5 +81,55 @@ describe('Preview', () => {
         (fileHelper.default.isFileAuthor as jest.Mock).mockReturnValueOnce(false);
         renderPreview(true);
         expect(screen.queryByAltText('permissions button')).not.toBeInTheDocument();
+    });
+
+    describe('open on click', () => {
+        const renderOpenOnClick = (healthy: boolean) => {
+            const dispatch = jest.fn();
+            const onModalDismissed = jest.fn();
+            const store = createStore(() => ({
+                [`plugins-${pluginId}`]: {health: {healthy}},
+            }), undefined as any);
+            store.dispatch = dispatch;
+
+            render(
+                <Provider store={store}>
+                    <Preview
+                        fileInfo={fileInfo}
+                        theme='light'
+                        darkTheme={undefined}
+                        onModalDismissed={onModalDismissed}
+                    />
+                </Provider>,
+            );
+            return {dispatch, onModalDismissed};
+        };
+
+        beforeEach(() => {
+            (fileHelper.default.isOpenEditorOnClickEnabled as jest.Mock).mockReturnValue(true);
+        });
+
+        afterEach(() => {
+            (fileHelper.default.isOpenEditorOnClickEnabled as jest.Mock).mockReturnValue(false);
+        });
+
+        it('closes the preview modal and opens the editor', () => {
+            const {dispatch, onModalDismissed} = renderOpenOnClick(true);
+
+            expect(onModalDismissed).toHaveBeenCalledTimes(1);
+            expect(dispatch).toHaveBeenCalledTimes(1);
+            expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({
+                payload: fileInfo,
+            }));
+            expect(screen.queryByText('doc.docx')).not.toBeInTheDocument();
+        });
+
+        it('keeps the preview when the document server is unavailable', () => {
+            const {dispatch, onModalDismissed} = renderOpenOnClick(false);
+
+            expect(onModalDismissed).not.toHaveBeenCalled();
+            expect(dispatch).not.toHaveBeenCalled();
+            expect(screen.getByTitle(/document server is currently unavailable/i)).toBeInTheDocument();
+        });
     });
 });

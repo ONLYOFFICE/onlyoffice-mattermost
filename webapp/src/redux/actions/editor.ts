@@ -19,6 +19,9 @@
  *
  */
 
+import {openEditorTab} from 'util/editor';
+import {isOpenEditorInNewTabEnabled} from 'util/file';
+
 import type {Dispatch} from 'redux';
 
 import type {FileInfo} from '@mattermost/types/files';
@@ -37,4 +40,13 @@ export const openEditor = (fileInfo: FileInfo, actionLink?: string) => (dispatch
         payload: fileInfo,
         ...(actionLink ? {actionLink} : {}),
     });
+};
+
+// Opens the editor the way the admin chose: in a new tab, or over the Mattermost window.
+// Falls back to the in-window editor when the browser blocks the new tab.
+export const launchEditor = (fileInfo: FileInfo, theme: string) => (dispatch: Dispatch) => {
+    if (isOpenEditorInNewTabEnabled() && openEditorTab(fileInfo.id, theme === 'dark')) {
+        return;
+    }
+    openEditor(fileInfo)(dispatch);
 };

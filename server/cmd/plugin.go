@@ -251,11 +251,15 @@ func (p *Plugin) OnConfigurationChange() error {
 	previousOwnerProtected := false
 	previousPluginsEnabled := true
 	previousMacrosEnabled := true
+	previousOpenEditorOnClick := false
+	previousOpenEditorInNewTab := false
 	if p.configuration != nil {
 		previousFormats = p.configuration.Formats
 		previousOwnerProtected = p.configuration.OwnerProtected
 		previousPluginsEnabled = p.configuration.PluginsEnabled
 		previousMacrosEnabled = p.configuration.MacrosEnabled
+		previousOpenEditorOnClick = p.configuration.OpenEditorOnClick
+		previousOpenEditorInNewTab = p.configuration.OpenEditorInNewTab
 	}
 
 	p.snapshot.reconcileSnapshot()
@@ -278,7 +282,9 @@ func (p *Plugin) OnConfigurationChange() error {
 	if previousFormats != configuration.Formats ||
 		previousOwnerProtected != configuration.OwnerProtected ||
 		previousPluginsEnabled != configuration.PluginsEnabled ||
-		previousMacrosEnabled != configuration.MacrosEnabled {
+		previousMacrosEnabled != configuration.MacrosEnabled ||
+		previousOpenEditorOnClick != configuration.OpenEditorOnClick ||
+		previousOpenEditorInNewTab != configuration.OpenEditorInNewTab {
 		p.publishConfigChange()
 	}
 

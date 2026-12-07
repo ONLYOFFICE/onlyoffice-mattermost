@@ -1,6 +1,8 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import {setPluginConfig} from 'util/file';
+
 import {
     CLOSE_CONVERTER_MODAL,
     CLOSE_EDITOR_MODAL,
@@ -19,6 +21,7 @@ import {
     closeManager,
     closePermissions,
     openConverter,
+    launchEditor,
     openEditor,
     openManager,
     openPermissions,
@@ -58,6 +61,55 @@ describe('redux actions', () => {
         expect(dispatch).toHaveBeenCalledWith({
             type: UPDATE_HEALTH_STATUS,
             payload: false,
+        });
+    });
+
+    describe('launchEditor', () => {
+        let openSpy: jest.SpyInstance;
+
+        beforeEach(() => {
+            openSpy = jest.spyOn(window, 'open');
+        });
+
+        afterEach(() => {
+            openSpy.mockRestore();
+            setPluginConfig(null as any);
+            jest.restoreAllMocks();
+        });
+
+        it('opens the in-window editor by default', () => {
+            setPluginConfig({formats: ['docx']} as any);
+            launchEditor(fileInfo, 'light')(dispatch);
+            expect(openSpy).not.toHaveBeenCalled();
+            expect(dispatch).toHaveBeenCalledWith({type: OPEN_EDITOR_MODAL, payload: fileInfo});
+        });
+
+        it('opens a new tab when enabled', () => {
+            setPluginConfig({formats: ['docx'], openEditorInNewTab: true} as any);
+            openSpy.mockReturnValue({} as Window);
+            launchEditor(fileInfo, 'dark')(dispatch);
+            expect(openSpy).toHaveBeenCalledWith(
+                '/plugins/com.onlyoffice.mattermost/api/editor?file=file-1&lang=en&dark=true',
+                '_blank',
+            );
+            expect(dispatch).not.toHaveBeenCalled();
+        });
+
+        it('falls back to the in-window editor when the tab is blocked', () => {
+            setPluginConfig({formats: ['docx'], openEditorInNewTab: true} as any);
+            openSpy.mockReturnValue(null);
+            launchEditor(fileInfo, 'light')(dispatch);
+            expect(openSpy).toHaveBeenCalled();
+            expect(dispatch).toHaveBeenCalledWith({type: OPEN_EDITOR_MODAL, payload: fileInfo});
+        });
+
+        it('does not fall back in the desktop app, which opens its own window', () => {
+            setPluginConfig({formats: ['docx'], openEditorInNewTab: true} as any);
+            openSpy.mockReturnValue(null);
+            jest.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 Mattermost/6.4.1 Chrome/142.0 Electron/39.2.0 Safari/537.36');
+            launchEditor(fileInfo, 'light')(dispatch);
+            expect(openSpy).toHaveBeenCalled();
+            expect(dispatch).not.toHaveBeenCalled();
         });
     });
 });

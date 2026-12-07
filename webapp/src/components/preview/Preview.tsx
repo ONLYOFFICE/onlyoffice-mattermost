@@ -27,9 +27,9 @@ import editor from 'public/images/editor.svg';
 import editorDark from 'public/images/editor_dark.svg';
 import permissions from 'public/images/permissions.svg';
 import permissionsDark from 'public/images/permissions_dark.svg';
-import React from 'react';
+import React, {useEffect} from 'react';
 import {useDispatch, useSelector} from 'react-redux';
-import {openEditor, openPermissions} from 'redux/actions';
+import {launchEditor, openPermissions} from 'redux/actions';
 
 import type {FileInfo} from '@mattermost/types/files';
 
@@ -39,6 +39,9 @@ type Props = {
     fileInfo: FileInfo;
     theme: string;
     darkTheme: string | undefined;
+
+    // Passed by Mattermost's file preview modal; closes the modal.
+    onModalDismissed?: () => void;
 }
 
 export default function OnlyofficeFilePreview(props: Props) {
@@ -53,6 +56,24 @@ export default function OnlyofficeFilePreview(props: Props) {
     });
 
     const showPermissions = fileHelper.isExtensionSupported(props.fileInfo.extension, true) && fileHelper.isFileAuthor(props.fileInfo) && isHealthy;
+    const openOnClick = fileHelper.isOpenEditorOnClickEnabled() && isHealthy;
+
+    // With "Open files in ONLYOFFICE on click", skip this preview: close Mattermost's preview modal
+    // and open the editor. If Docs is unavailable, the preview stays and shows that state.
+    useEffect(() => {
+        if (!openOnClick) {
+            return;
+        }
+        props.onModalDismissed?.();
+        launchEditor(props.fileInfo, props.theme)(dispatch);
+
+        // Run once per file shown in the modal.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [openOnClick, props.fileInfo.id]);
+
+    if (openOnClick) {
+        return null;
+    }
 
     return (
         <div
@@ -100,7 +121,7 @@ export default function OnlyofficeFilePreview(props: Props) {
                         <img
                             className='onlyoffice_preview__btn'
                             alt={'open editor'}
-                            onClick={() => openEditor(props.fileInfo)(dispatch)}
+                            onClick={() => launchEditor(props.fileInfo, props.theme)(dispatch)}
                             src={props.theme === 'dark' ? editorDark : editor}
                             data-theme={props.theme}
                             data-dark-theme={props.darkTheme}

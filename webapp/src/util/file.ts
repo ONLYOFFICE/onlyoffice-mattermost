@@ -48,6 +48,14 @@ export function setPluginConfig(config: PluginConfig): void {
     pluginConfig = config;
 }
 
+export function isOpenEditorOnClickEnabled(): boolean {
+    return pluginConfig?.openEditorOnClick === true;
+}
+
+export function isOpenEditorInNewTabEnabled(): boolean {
+    return pluginConfig?.openEditorInNewTab === true;
+}
+
 export function getIconByExt(fileExt: string): string {
     const sanitized = fileExt.replaceAll('.', '');
     const format = formatManager.getFormatByName(sanitized);
@@ -115,6 +123,8 @@ const fileHelper = {
     getFileTypeByExt,
     isExtensionSupported,
     isFileAuthor,
+    isOpenEditorOnClickEnabled,
+    isOpenEditorInNewTabEnabled,
 };
 
 export default fileHelper;

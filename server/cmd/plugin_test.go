@@ -593,6 +593,47 @@ func TestOnConfigurationChangeSuccess(t *testing.T) {
 	require.NoError(t, plugin.OnDeactivate())
 }
 
+func TestOnConfigurationChangePublishesEditorLaunchSettings(t *testing.T) {
+	docs := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(client.VersionResponse{Error: 0, Version: "8.2.0"})
+	}))
+	t.Cleanup(docs.Close)
+
+	current := configuration.Configuration{
+		DESAddress:      docs.URL,
+		DESJwt:          "secret",
+		DESJwtHeader:    "AuthorizationJWT",
+		DESJwtPrefix:    "Bearer ",
+		DESAllowPrivate: true,
+		Formats:         "docx",
+		PluginsEnabled:  true,
+		MacrosEnabled:   true,
+	}
+	updated := current
+	updated.OpenEditorOnClick = true
+	updated.OpenEditorInNewTab = true
+
+	api := containerAPI(t)
+	api.On("LoadPluginConfiguration", mock.AnythingOfType("*configuration.Configuration")).
+		Run(func(args mock.Arguments) {
+			cfg := args.Get(0).(*configuration.Configuration)
+			*cfg = updated
+		}).
+		Return(nil)
+
+	plugin := &Plugin{}
+	plugin.SetAPI(api)
+	plugin.configuration = &current
+
+	require.NoError(t, plugin.OnConfigurationChange())
+	assert.True(t, plugin.getConfiguration().OpenEditorOnClick)
+	assert.True(t, plugin.getConfiguration().OpenEditorInNewTab)
+	api.AssertCalled(t, "PublishWebSocketEvent", "config_changed", mock.Anything, mock.Anything)
+
+	require.NoError(t, plugin.OnDeactivate())
+}
+
 func TestOnConfigurationChangePrepareFails(t *testing.T) {
 	api := baseAPI(t)
 	api.On("LoadPluginConfiguration", mock.Anything).Return(errors.New("load failed"))

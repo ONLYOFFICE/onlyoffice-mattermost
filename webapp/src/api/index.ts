@@ -45,6 +45,8 @@ export interface PluginConfig {
     ownerProtected: boolean;
     pluginsEnabled: boolean;
     macrosEnabled: boolean;
+    openEditorOnClick: boolean;
+    openEditorInNewTab: boolean;
 }
 
 export async function getPluginConfig(): Promise<PluginConfig> {

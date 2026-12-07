@@ -18,8 +18,10 @@
 package model
 
 type FormatResponse struct {
-	Formats        []string `json:"formats"`
-	OwnerProtected bool     `json:"ownerProtected"`
-	PluginsEnabled bool     `json:"pluginsEnabled"`
-	MacrosEnabled  bool     `json:"macrosEnabled"`
+	Formats            []string `json:"formats"`
+	OwnerProtected     bool     `json:"ownerProtected"`
+	PluginsEnabled     bool     `json:"pluginsEnabled"`
+	MacrosEnabled      bool     `json:"macrosEnabled"`
+	OpenEditorOnClick  bool     `json:"openEditorOnClick"`
+	OpenEditorInNewTab bool     `json:"openEditorInNewTab"`
 }

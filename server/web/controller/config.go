@@ -81,10 +81,12 @@ func (h *ConfigHandler) isSupported(f public.Format) bool {
 
 func (h *ConfigHandler) Handle(rw http.ResponseWriter, r *http.Request) {
 	response := model.FormatResponse{
-		Formats:        h.parseFormats(h.configuration.Formats, h.isSupported),
-		OwnerProtected: h.configuration.OwnerProtected,
-		PluginsEnabled: h.configuration.PluginsEnabled,
-		MacrosEnabled:  h.configuration.MacrosEnabled,
+		Formats:            h.parseFormats(h.configuration.Formats, h.isSupported),
+		OwnerProtected:     h.configuration.OwnerProtected,
+		PluginsEnabled:     h.configuration.PluginsEnabled,
+		MacrosEnabled:      h.configuration.MacrosEnabled,
+		OpenEditorOnClick:  h.configuration.OpenEditorOnClick,
+		OpenEditorInNewTab: h.configuration.OpenEditorInNewTab,
 	}
 
 	rw.Header().Set("Content-Type", "application/json")
