@@ -7,6 +7,8 @@ import {
     isConvertSupported,
     isExtensionSupported,
     isFileAuthor,
+    isOpenEditorInNewTabEnabled,
+    isOpenEditorOnClickEnabled,
     setPluginConfig,
 } from './file';
 
@@ -54,5 +56,19 @@ describe('file utils', () => {
 
         expect(isFileAuthor({user_id: 'u1'} as any)).toBe(true);
         expect(isFileAuthor({user_id: 'u2'} as any)).toBe(false);
+    });
+
+    it('reads the editor launch settings', () => {
+        setPluginConfig(null as any);
+        expect(isOpenEditorOnClickEnabled()).toBe(false);
+        expect(isOpenEditorInNewTabEnabled()).toBe(false);
+
+        setPluginConfig({formats: ['docx'], openEditorOnClick: true, openEditorInNewTab: false} as any);
+        expect(isOpenEditorOnClickEnabled()).toBe(true);
+        expect(isOpenEditorInNewTabEnabled()).toBe(false);
+
+        setPluginConfig({formats: ['docx'], openEditorOnClick: false, openEditorInNewTab: true} as any);
+        expect(isOpenEditorOnClickEnabled()).toBe(false);
+        expect(isOpenEditorInNewTabEnabled()).toBe(true);
     });
 });

@@ -89,6 +89,12 @@ As a Mattermost administrator, configure the app via the System Console. App Mar
 - **JWT Prefix**:
   Used to specify the ONLYOFFICE Docs prefix.
 
+- **Open files in ONLYOFFICE on click**:
+  When enabled, clicking a file that ONLYOFFICE handles opens it in the editor right away, without the file preview and its Open button. Off by default. The **Formats** setting decides which files ONLYOFFICE handles.
+
+- **Open the editor in a new tab**:
+  When enabled, the editor opens in a new browser tab instead of over the Mattermost window. The Mattermost desktop app opens it in a separate window. If the browser blocks the new tab, the editor opens over the Mattermost window as before. Off by default.
+
 You can also connect to the public test server of ONLYOFFICE Docs for one month by checking the corresponding box.
 
 ## Using ONLYOFFICE app for Mattermost
@@ -110,9 +116,9 @@ Users can create new files directly in the chat:  click on the paperclip icon in
 
 **Opening the editors**
 
-Clicking on the file name opens a preview of the file with the Open button.
+Clicking on the file name opens a preview of the file with the Open button. With **Open files in ONLYOFFICE on click** enabled, clicking the file name opens the editor right away.
 
-When clicking on the _Open file in ONLYOFFICE_ button, the corresponding ONLYOFFICE editor opens in the same window.
+When clicking on the _Open file in ONLYOFFICE_ button, the corresponding ONLYOFFICE editor opens in the same window, or in a new tab with **Open the editor in a new tab** enabled.
 
 ![Settings](assets/screen_editor.png)
 

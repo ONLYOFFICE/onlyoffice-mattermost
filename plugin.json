@@ -74,6 +74,20 @@
                 "default": ""
             },
             {
+                "key": "OpenEditorOnClick",
+                "display_name": "Open files in ONLYOFFICE on click: ",
+                "type": "bool",
+                "help_text": "When enabled, clicking a file that ONLYOFFICE handles opens it in the editor right away instead of showing the file preview with the Open button first.",
+                "default": false
+            },
+            {
+                "key": "OpenEditorInNewTab",
+                "display_name": "Open the editor in a new tab: ",
+                "type": "bool",
+                "help_text": "When enabled, the editor opens in a new browser tab (a separate window in the Mattermost desktop app) instead of over the Mattermost window.",
+                "default": false
+            },
+            {
                 "key": "OwnerProtected",
                 "display_name": "File protection only by owner: ",
                 "type": "bool",

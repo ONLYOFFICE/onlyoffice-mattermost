@@ -26,8 +26,9 @@ import {getPluginConfig, getHealthStatus} from 'api';
 import manifest from 'manifest';
 import React from 'react';
 import type {Action, AnyAction, Store} from 'redux';
-import {openConverter, openEditor, openManager, openPermissions, updateHealthStatus} from 'redux/actions';
+import {launchEditor, openConverter, openManager, openPermissions, updateHealthStatus} from 'redux/actions';
 import Reducer from 'redux/reducers';
+import {getCurrentTheme} from 'redux/selectors';
 import type {ThunkDispatch} from 'redux-thunk';
 
 import type {FileInfo} from '@mattermost/types/files';
@@ -90,7 +91,7 @@ export default class Plugin {
                     return isExtensionSupported(fileInfo.extension) && isHealthy;
                 },
                 () => getTranslations()['plugin.open_button'],
-                (fileInfo: FileInfo) => dispatch(openEditor(fileInfo)),
+                (fileInfo: FileInfo) => dispatch(launchEditor(fileInfo, getCurrentTheme(store.getState()))),
             );
             registry.registerFileDropdownMenuAction(
                 (fileInfo: FileInfo) => {

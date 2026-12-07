@@ -142,6 +142,26 @@ func TestConfigHandler(t *testing.T) {
 		assert.True(t, resp.OwnerProtected)
 		assert.True(t, resp.PluginsEnabled)
 		assert.True(t, resp.MacrosEnabled)
+		assert.False(t, resp.OpenEditorOnClick)
+		assert.False(t, resp.OpenEditorInNewTab)
+	})
+
+	t.Run("editor launch settings", func(t *testing.T) {
+		handler := NewConfigHandler(api, &configuration.Configuration{
+			OpenEditorOnClick:  true,
+			OpenEditorInNewTab: true,
+		}, formatManager)
+		recorder := httptest.NewRecorder()
+		handler.Handle(recorder, httptest.NewRequest(http.MethodGet, "/config", nil))
+
+		assert.Equal(t, http.StatusOK, recorder.Code)
+
+		var resp model.FormatResponse
+
+		require.NoError(t, json.NewDecoder(recorder.Body).Decode(&resp))
+
+		assert.True(t, resp.OpenEditorOnClick)
+		assert.True(t, resp.OpenEditorInNewTab)
 	})
 
 	t.Run("none formats", func(t *testing.T) {

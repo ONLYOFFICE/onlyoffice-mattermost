@@ -1,5 +1,10 @@
 # Change Log
 
+## Unreleased
+### Added
+- `Open files in ONLYOFFICE on click` setting: clicking a file opens the editor right away, without the file preview and its Open button
+- `Open the editor in a new tab` setting: the editor opens in a new browser tab (a separate window in the desktop app); falls back to the in-window editor when the tab is blocked
+
 ## 3.0.0
 ### Added
 - mention notifications quote the comment and include an `Open the comment` link that opens the editor at that comment inside Mattermost

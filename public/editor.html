@@ -94,7 +94,8 @@
         };
 
         var onRequestClose = function () {
-            if (window.opener) {
+            // Own tab or window ("Open the editor in a new tab"; the desktop app's popup has no opener).
+            if (window.opener || window.parent === window) {
                 window.close();
                 return;
             }

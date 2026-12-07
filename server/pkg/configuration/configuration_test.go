@@ -45,6 +45,8 @@ func TestConfigurationClone(t *testing.T) {
 	source.Formats = "docx,xlsx"
 	source.OwnerProtected = true
 	source.DESAllowPrivate = true
+	source.OpenEditorOnClick = true
+	source.OpenEditorInNewTab = true
 
 	clone := source.Clone()
 
@@ -53,6 +55,8 @@ func TestConfigurationClone(t *testing.T) {
 	assert.True(t, clone.DemoEnabled)
 	assert.True(t, clone.OwnerProtected)
 	assert.True(t, clone.DESAllowPrivate)
+	assert.True(t, clone.OpenEditorOnClick)
+	assert.True(t, clone.OpenEditorInNewTab)
 
 	clone.DESAddress = "changed"
 

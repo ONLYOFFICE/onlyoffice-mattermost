@@ -59,6 +59,8 @@ type Configuration struct {
 	PluginsEnabled             bool
 	MacrosEnabled              bool
 	HealthNotificationsEnabled bool
+	OpenEditorOnClick          bool
+	OpenEditorInNewTab         bool
 	Error                      error
 }
 
@@ -125,6 +127,8 @@ func (c *Configuration) Clone() *Configuration {
 		PluginsEnabled:             c.PluginsEnabled,
 		MacrosEnabled:              c.MacrosEnabled,
 		HealthNotificationsEnabled: c.HealthNotificationsEnabled,
+		OpenEditorOnClick:          c.OpenEditorOnClick,
+		OpenEditorInNewTab:         c.OpenEditorInNewTab,
 	}
 }
 
