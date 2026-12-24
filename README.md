@@ -45,9 +45,7 @@ Community Edition vs Enterprise Edition comparison can be found [here](#onlyoffi
 
 ### ONLYOFFICE Docs Connect ☁️
 
-You can also opt for ONLYOFFICE Docs Connect which doesn't require downloading and installation.
-
-[Get started here](https://www.onlyoffice.com/signup)
+You can also opt for ONLYOFFICE Docs Connect which doesn't require downloading and installation. [Get started here](https://www.onlyoffice.com/signup)
 
 ## Installing ONLYOFFICE app for Mattermost
 
