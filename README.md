@@ -37,17 +37,17 @@ ONLYOFFICE Document Server and Mattermost can be installed either on different c
 
 You can install free Community version of ONLYOFFICE Docs or scalable Enterprise Edition.
 
-To install free Community version, use [Docker](https://github.com/onlyoffice/Docker-DocumentServer) (recommended) or follow [these instructions](https://helpcenter.onlyoffice.com/docs/installation/docs-community-install-ubuntu.aspx) for Debian, Ubuntu, or derivatives.
+To install free Community version, use [Docker](https://github.com/onlyoffice/Docker-DocumentServer) (recommended) or follow [these instructions](https://helpcenter.onlyoffice.com/docs/installation/community/linux/installing/install-ubuntu) for Debian, Ubuntu, or derivatives.
 
 To install Enterprise Edition, follow the instructions [here](https://helpcenter.onlyoffice.com/docs/installation/enterprise).
 
 Community Edition vs Enterprise Edition comparison can be found [here](#onlyoffice-docs-editions).
 
-### ONLYOFFICE Docs Cloud ☁️
+### ONLYOFFICE Docs Connect ☁️
 
-You can also opt for ONLYOFFICE Docs Cloud which doesn't require downloading and installation.
+You can also opt for ONLYOFFICE Docs Connect which doesn't require downloading and installation.
 
-To get ONLYOFFICE Docs Cloud, [get started here](https://www.onlyoffice.com/docs-registration).
+[Get started here](https://www.onlyoffice.com/signup)
 
 ## Installing ONLYOFFICE app for Mattermost
 
@@ -71,11 +71,13 @@ To get ONLYOFFICE Docs Cloud, [get started here](https://www.onlyoffice.com/docs
     make
     ```
 
+You can also install the app using a [release file](https://github.com/ONLYOFFICE/onlyoffice-mattermost/releases) uploaded to Mattermost via the Upload Plugin, provided the Maximum File Size limit is increased.
+
 ## App settings
 
 ![Settings](assets/screen_settings.png)
 
-As a Mattermost administrator, configure the app via the System Console. App Marketplace -> find ONLYOFFICE app -> click the Configure button.
+As a Mattermost administrator, configure the app via System Console → Plugins → ONLYOFFICE.
 
 - **ONLYOFFICE Docs address**:
   The URL of the installed ONLYOFFICE Docs (Document Server).
@@ -154,7 +156,7 @@ The table below will help you to make the right choice.
 | Pricing and licensing | Community Edition | Enterprise Edition |
 | ------------- | ------------- | ------------- |
 | | [Get it now](https://www.onlyoffice.com/download-community?utm_source=github&utm_medium=cpc&utm_campaign=GitHubMattermost#docs-community)  | [Start Free Trial](https://www.onlyoffice.com/download?utm_source=github&utm_medium=cpc&utm_campaign=GitHubMattermost#docs-enterprise)  |
-| Cost  | FREE  | [Go to the pricing page](https://www.onlyoffice.com/docs-enterprise-prices?utm_source=github&utm_medium=cpc&utm_campaign=GitHubMattermost)  |
+| Cost  | FREE  | [Go to the pricing page](https://www.onlyoffice.com/pricing?utm_source=github&utm_medium=cpc&utm_campaign=GitHubMattermost)  |
 | Number of users | up to 20 recommended | As in chosen pricing plan |
 | License | GNU AGPL v.3 | Proprietary |
 | **Support** | **Community Edition** | **Enterprise Edition** |
